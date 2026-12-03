@@ -355,6 +355,9 @@ h1{color:#3f5a4a}.by{color:#6b8072}
 .home .box.gbox b{top:12px!important;bottom:auto!important;left:14px!important}
 .home .box.gbox iframe{inset:auto!important;left:15%!important;top:24%!important;width:70%!important;height:70%!important}
 @media(max-width:699px){.art .gsm iframe{width:62px;height:62px;right:12px}}
+/* Courier New typewriter font */
+*:not(svg):not(svg *){font-family:"Courier New",Courier,monospace!important}
+h1{font-size:clamp(1.7rem,5.6vw,3.2rem)!important;letter-spacing:-.04em!important;font-weight:700!important}
 </style>
 </head>
 <body>
@@ -674,7 +677,7 @@ function home(){
     if(p==="timeline")return `<button class="box tlb" data-page="timeline" style="--c:${PAGE_HUE[p]}"><b>${t}</b>${calHTML()}</button>`;
     if(p==="globe")return `<button class="box tlb gbox" data-page="globe" style="--c:${PAGE_HUE[p]}"><iframe src="globe.html?preview=1" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe><b>${t}</b></button>`;
     if(p==="bio")return `<button class="box tlb bio-t" data-page="bio" style="--c:${PAGE_HUE.timeline}"><b>${t}</b><small>What this is and why</small></button>`;
-    const n=cnt(p)?cnt(p)+(cnt(p)>1?" items":" item"):"Coming soon",L=cnt(p)?latest(p):null;
+    const n=cnt(p)?cnt(p)+(cnt(p)>1?" items":" item"):"Coming soon",L=cnt(p)?latest(p):null;if(p==="printing"&&L){L.model="models/riverfront-buildings-v2.bin";L.t="Riverfront Buildings"}
     const t3=p==="pictures"?"camera":p==="pencil"?"pencil":p==="vlog"?"keyboard":p==="film"?"birds":(p==="printing"&&L&&L.model?"model":"");
     const bg=t3?` t3${t3==="birds"?" t3-birds":""}" style="--c:${PAGE_HUE.pencil}`:(L&&L.img?` gt${p==="film"?" dk":""}" style="--c:${PAGE_HUE.pencil};--img:url('${L.img}')`:`" style="--c:${PAGE_HUE.pencil}`);
     const camSvg=t3?`<iframe src="tile3d.html?m=${t3}${t3==="model"?"&src="+L.model:""}" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>`:"";
