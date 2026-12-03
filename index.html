@@ -125,7 +125,7 @@ h1,h2,h3,.yb,.m,.d,.jump button,#crumbs button,.pn button,.find label,.find inpu
 .mb:hover{outline:2px solid var(--art);z-index:1}
 
 .menu{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;font:inherit;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:#0bda51;color:#013220;cursor:pointer}
-#side{padding-top:70px;overflow-y:auto}
+#side{padding-top:70px;overflow-y:auto}#side .tlrow{display:flex;gap:6px}#side .tlrow>button:first-child{flex:1}#side .tltog{width:44px;text-align:center!important;padding:10px 0!important}
 body.side-closed .shell{grid-template-columns:1fr}
 body.side-closed #side{display:none}
 .cent{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:2px 0 10px 8px}
@@ -597,10 +597,12 @@ const SECTIONS={
 };
 const cnt=p=>{const s=SECTIONS[p];return s.sets?s.sets.reduce((a,x)=>a+x.items.length,0):s.items.length};
 const PAGES=[["home","Home"],["timeline","Timeline"],["globe","Globe"],["virginia","Virginia"],["bio","Bio"],["family","Family Tree"],["pictures","Pictures"],["pencil","#2 Pencil Drawings"],["printing","3D Models"],["music","Music"],["vlog","Inserts by Dri"],["film","Film"]];
+let tlOpen=false;
 function drawSide(){
   $("side").innerHTML=PAGES.map(([p,t])=>{
     let h=`<button data-page="${p}"${p===page?' aria-current="page"':""}>${t}</button>`;
-    if(p==="timeline"&&(page==="timeline"||page==="home")){
+    if(p==="timeline")h=`<div class="tlrow">${h}<button class="tltog" data-tltog aria-expanded="${tlOpen}" aria-label="Show decades">${tlOpen?"\u25B4":"\u25BE"}</button></div>`;
+    if(p==="timeline"&&tlOpen){
       h+='<div class="cent"><button class="wide" data-today style="--c:#0bda51">Today</button>';
       for(let c=2000;c>=100;c-=100)h+=`<button data-fullc="${c}" aria-pressed="${fullC==c&&st.y==null}" style="--c:${hue(c)}">${c}s</button>`;
       h+="</div>";
@@ -759,6 +761,7 @@ function showLb(i){
 }
 const lbStep=d=>showLb(lbIndex+d);
 $("side").addEventListener("click",e=>{
+  if(e.target.closest("[data-tltog]")){tlOpen=!tlOpen;drawSide();return}
   const b=e.target.closest("[data-page]");
   if(b)nav(b.dataset.page);else onClick(e);
   if(isMobile()&&e.target.closest("button"))setSide(false);
