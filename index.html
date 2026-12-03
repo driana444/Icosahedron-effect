@@ -798,7 +798,7 @@ $("side").addEventListener("click",e=>{
   if(e.target.closest("[data-tltog]")){tlOpen=!tlOpen;drawSide();return}
   const b=e.target.closest("[data-page]");
   if(b)nav(b.dataset.page);else onClick(e);
-  if(isMobile()&&e.target.closest("button"))setSide(false);
+  if(e.target.closest("button"))setSide(false);
 });
 const isMobile=()=>matchMedia("(max-width:800px)").matches;
 function setSide(open){
