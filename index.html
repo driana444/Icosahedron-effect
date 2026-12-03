@@ -646,7 +646,7 @@ function home(){
   const va=T.match(/<button class="box vabox" data-page="virginia">[\s\S]*?<\/button>/)[0],vaBig=va.replace('class="box vabox"','class="box tlb vbig"'),bio=T.match(/<button class="box vabox biobox"[\s\S]*?<\/button>/)[0],fam=T.match(/<button class="box vabox" data-page="family">[\s\S]*?<\/button>/)[0],pia=T.match(/<a class="box vabox pianobox"[\s\S]*?<\/a>/)[0];
   const sm=h=>h.replace(/^<button class="box/,'<button class="box vabox sm');
   const art=Object.keys(by).filter(k=>!["timeline","globe","vlog"].includes(k)).map(k=>sm(by[k])).join("")+fam+pia;
-  main.innerHTML='<div class="home"><h3 class="grp">About</h3><div class="art">'+bio+(by.vlog?sm(by.vlog):"")+'</div><h3 class="grp">Research</h3><div class="art">'+by.timeline+by.globe+vaBig+'</div><h3 class="grp">Art</h3><div class="art">'+art+'</div></div>';
+  main.innerHTML='<div class="home"><h3 class="grp">About</h3><div class="art">'+bio+(by.vlog?sm(by.vlog):"")+'</div><h3 class="grp">Art</h3><div class="art">'+art+'</div><h3 class="grp">Research</h3><div class="art">'+by.timeline+by.globe+vaBig+'</div></div>';
 }
 function card(s,it,i){
   const t=it.title?`<figcaption><b>${it.title}</b>${it.date?`<small class="dt2">${it.date}</small>`:""}${it.desc?`<p class="ds">${it.desc}</p>`:""}</figcaption>`:"";
