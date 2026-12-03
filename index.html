@@ -355,6 +355,13 @@ h1{color:#3f5a4a}.by{color:#6b8072}
 .home .box.gbox b{top:12px!important;bottom:auto!important;left:14px!important}
 .home .box.gbox iframe{inset:auto!important;left:15%!important;top:24%!important;width:70%!important;height:70%!important}
 @media(max-width:699px){.art .gsm iframe{width:62px;height:62px;right:12px}}
+.art .vabox{justify-content:center!important;gap:3px;text-align:left}
+.home .box.gt.fd::before{filter:grayscale(1) contrast(.9) brightness(1.5);mix-blend-mode:multiply;opacity:.38}
+.home .box.gt.fd.inv::before{filter:grayscale(1) invert(1) contrast(1.1);opacity:.3}
+.home .box.gt.fd::before{filter:grayscale(1) contrast(.75) brightness(2.2);opacity:.34}
+.home .box.gt.fd[data-page=printing]::before{filter:grayscale(1) contrast(1);opacity:.55}
+.home .box.gt.fd.inv::before{filter:grayscale(1) invert(1) contrast(1.1);opacity:.3}
+.art .sm b,.art .sm small{text-shadow:0 0 6px #eef3ec,0 0 3px #eef3ec!important}
 </style>
 </head>
 <body>
@@ -683,6 +690,8 @@ function home(){
   const va=T.match(/<button class="box vabox" data-page="virginia">[\s\S]*?<\/button>/)[0],vaBig=va.replace('class="box vabox"','class="box tlb vbig"'),bio=T.match(/<button class="box vabox biobox"[\s\S]*?<\/button>/)[0],fam=T.match(/<button class="box vabox" data-page="family">[\s\S]*?<\/button>/)[0],pia=T.match(/<a class="box vabox pianobox"[\s\S]*?<\/a>/)[0];
   const tlSm='<button class="box vabox sm" data-page="timeline"><b>Timeline</b><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="6" y="6" width="48" height="34" rx="5"/><path d="M6 15H54"/><circle cx="18" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="42" cy="25" r="2"/><circle cx="18" cy="33" r="2"/><circle cx="30" cy="33" r="2"/></svg></button>',glSm=by.globe.replace('class="box tlb gbox"','class="box vabox sm gsm"');
   const sm=h=>h.replace(/^<button class="box/,'<button class="box vabox sm');
+  const fd=(k,img,inv)=>`<button class="box vabox sm gt fd${inv?" inv":""}" data-page="${k}" style="--c:${PAGE_HUE.pencil};--img:url('${img}')"><b>${SECTIONS[k].title}</b><small>${cnt(k)} items</small></button>`;
+  by.pictures=fd("pictures",latest("pictures").img);by.pencil=fd("pencil",latest("pencil").img,1);by.film=fd("film",latest("film").img);by.printing=fd("printing","images/printing/covers/riverfront-buildings-v2.png");
   const art=Object.keys(by).filter(k=>!["timeline","globe","vlog"].includes(k)).map(k=>sm(by[k])).join("")+fam+pia;
   main.innerHTML='<div class="home"><h3 class="grp">About</h3><div class="art">'+bio+(by.vlog?sm(by.vlog):"")+'</div><h3 class="grp">Art</h3><div class="art">'+art+'</div><h3 class="grp">Research</h3><div class="art">'+tlSm+glSm+va+'</div></div>';
 }
