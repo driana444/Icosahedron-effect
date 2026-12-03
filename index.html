@@ -368,6 +368,14 @@ h1{font-size:clamp(1.7rem,5.6vw,3.2rem)!important;letter-spacing:-.04em!importan
 .art .gsm iframe{width:60px!important;height:60px!important;right:14px!important}
 .art .sm.t3[data-page=vlog] iframe{left:auto!important;right:-55px!important;top:50%!important;width:250px!important;height:125px!important;transform:translateY(-50%)!important;opacity:.6;-webkit-mask-image:linear-gradient(to right,transparent 22%,#000 70%);mask-image:linear-gradient(to right,transparent 22%,#000 70%)}
 @media(max-width:699px){.art .gsm iframe{width:50px!important;height:50px!important}}
+/* corner-faded art on every tile except Music */
+.art .vabox:not(.gt){position:relative;overflow:hidden}
+.art .vabox:not(.gt)>svg{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);height:42px!important;max-width:56%;width:auto!important;align-self:auto;opacity:.75;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%)}
+.art .vabox:not(.gt) iframe{opacity:.7;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%)}
+.art .pianobox .pianofloat{position:absolute;right:6px;top:50%;margin-top:-20px;opacity:.75;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%)}
+.art .vabox:not(.gt)>b,.art .vabox:not(.gt)>small{position:relative;z-index:1}
+.art .pianobox .pianofloat{width:96px!important;height:37px!important;margin-top:-6px!important;right:8px!important}
+.art .vabox[data-page=film] iframe{opacity:1}
 </style>
 </head>
 <body>
