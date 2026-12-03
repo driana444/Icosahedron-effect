@@ -376,6 +376,17 @@ h1{font-size:clamp(1.7rem,5.6vw,3.2rem)!important;letter-spacing:-.04em!importan
 .art .vabox:not(.gt)>b,.art .vabox:not(.gt)>small{position:relative;z-index:1}
 .art .pianobox .pianofloat{width:96px!important;height:37px!important;margin-top:-6px!important;right:8px!important}
 .art .vabox[data-page=film] iframe{opacity:1}
+/* big corner art, pencil-style, on every tile except Music and Film */
+.art .fimg.ph{filter:grayscale(1) contrast(.7) brightness(2.2);opacity:.5}
+.art .fimg.kb{filter:invert(1) hue-rotate(180deg) saturate(.3);opacity:.6;background-size:92% auto;background-repeat:no-repeat;background-position:right center}
+.art .vabox:not(.gt):not([data-page=film])>svg{height:125%!important;max-width:none;right:-4px;opacity:.5}
+.art .vabox[data-page=film] iframe,.art .vabox[data-page=film]>svg{-webkit-mask-image:none;mask-image:none;opacity:1}
+.art .gsm iframe{width:104px!important;height:104px!important;right:-10px!important}
+.art .pianobox .pianofloat{width:62%!important;height:100%!important;right:0!important;top:0!important;margin-top:0!important;opacity:.55}
+.art .pianobox .pianofloat img{object-fit:contain;object-position:right center}
+.art .vabox:not(.gt):not([data-page=film])>svg{height:96%!important;right:2px!important;opacity:.55}
+.art .fimg.kb{width:88%;background-size:100% auto}
+.art .gsm iframe{width:92px!important;height:92px!important;right:-4px!important}
 </style>
 </head>
 <body>
@@ -705,7 +716,7 @@ function home(){
   const tlSm='<button class="box vabox sm" data-page="timeline"><b>Timeline</b><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="6" y="6" width="48" height="34" rx="5"/><path d="M6 15H54"/><circle cx="18" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="42" cy="25" r="2"/><circle cx="18" cy="33" r="2"/><circle cx="30" cy="33" r="2"/></svg></button>',glSm=by.globe.replace('class="box tlb gbox"','class="box vabox sm gsm"');
   const sm=h=>h.replace(/^<button class="box/,'<button class="box vabox sm');
   const fi=(k,img,cls)=>{if(by[k])by[k]=by[k].replace(/<iframe[^>]*><\/iframe>/,`<span class="fimg ${cls||""}" style="background-image:url('${img}')"></span>`)};
-  fi("pencil","images/pencil/pencil-1-art.png","inv");fi("printing","images/printing/covers/riverfront-buildings-v2.png","dk");
+  fi("pencil","images/pencil/pencil-1-art.png","inv");fi("pictures",latest("pictures").img,"ph");fi("vlog","images/tiles/keyboard.png","kb");fi("printing","images/printing/covers/riverfront-buildings-v2.png","dk");
   const art=Object.keys(by).filter(k=>!["timeline","globe","vlog"].includes(k)).map(k=>sm(by[k])).join("")+fam+pia;
   main.innerHTML='<div class="home"><h3 class="grp">About</h3><div class="art">'+bio+(by.vlog?sm(by.vlog):"")+'</div><h3 class="grp">Art</h3><div class="art">'+art+'</div><h3 class="grp">Research</h3><div class="art">'+tlSm+glSm+va+'</div></div>';
 }
