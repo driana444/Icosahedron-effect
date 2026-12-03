@@ -365,6 +365,9 @@ h1{font-size:clamp(1.7rem,5.6vw,3.2rem)!important;letter-spacing:-.04em!importan
 .art .fimg.dk{filter:grayscale(1);opacity:.7;background-size:contain;background-repeat:no-repeat;background-position:right center}
 .art .sm.t3{position:relative;overflow:hidden}.art .sm b,.art .sm small{position:relative;z-index:1}
 .art [data-page=pictures] .fimg{filter:grayscale(1) contrast(.7) brightness(2.2);opacity:.5}
+.art .gsm iframe{width:60px!important;height:60px!important;right:14px!important}
+.art .sm.t3[data-page=vlog] iframe{left:50%!important;right:auto!important;width:190px!important;height:110px!important;transform:translate(-50%,-50%)!important;opacity:.42;-webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 40%,transparent 78%)}
+@media(max-width:699px){.art .gsm iframe{width:50px!important;height:50px!important}}
 </style>
 </head>
 <body>
@@ -694,7 +697,7 @@ function home(){
   const tlSm='<button class="box vabox sm" data-page="timeline"><b>Timeline</b><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="6" y="6" width="48" height="34" rx="5"/><path d="M6 15H54"/><circle cx="18" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="42" cy="25" r="2"/><circle cx="18" cy="33" r="2"/><circle cx="30" cy="33" r="2"/></svg></button>',glSm=by.globe.replace('class="box tlb gbox"','class="box vabox sm gsm"');
   const sm=h=>h.replace(/^<button class="box/,'<button class="box vabox sm');
   const fi=(k,img,cls)=>{if(by[k])by[k]=by[k].replace(/<iframe[^>]*><\/iframe>/,`<span class="fimg ${cls||""}" style="background-image:url('${img}')"></span>`)};
-  fi("pictures",latest("pictures").img);fi("pencil","images/pencil/pencil-1-art.png","inv");fi("printing","images/printing/covers/riverfront-buildings-v2.png","dk");fi("film",latest("film").img);
+  fi("pencil","images/pencil/pencil-1-art.png","inv");fi("printing","images/printing/covers/riverfront-buildings-v2.png","dk");
   const art=Object.keys(by).filter(k=>!["timeline","globe","vlog"].includes(k)).map(k=>sm(by[k])).join("")+fam+pia;
   main.innerHTML='<div class="home"><h3 class="grp">About</h3><div class="art">'+bio+(by.vlog?sm(by.vlog):"")+'</div><h3 class="grp">Art</h3><div class="art">'+art+'</div><h3 class="grp">Research</h3><div class="art">'+tlSm+glSm+va+'</div></div>';
 }
