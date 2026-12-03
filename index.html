@@ -320,6 +320,20 @@ main button:hover,#side button:hover,#crumbs button:hover,.btn:hover,.cover:hove
 .mdl.vid.port .vstage video{aspect-ratio:3/4;object-fit:contain;background:#000}
 .mdl.vid.port aside .ref{max-width:150px}
 @media(max-width:620px){.mdl.vid.port{grid-template-columns:1fr}}
+
+/* minimal light tiles */
+.home .box{background:#e8f3e5!important;background-image:none!important;border:1px solid #1f6b3f44!important;box-shadow:none!important}
+.home .box b,.home .box small,.home .box.tlb b,.home .box.tlb small{color:#143023!important;text-shadow:none!important}
+.home .box:hover{outline:2px solid #1f6b3f;box-shadow:none;background:#dcecd8!important}
+.home .cal{color:#143023}.home .cal .cm,.home .cal .cd{color:#1f6b3f}.home .cal .td{background:#1f6b3f;color:#fff}
+.home .box.t3 iframe,.home .box.gbox iframe{filter:invert(1) hue-rotate(180deg)}
+.home .box.gbox{background:#e8f3e5!important}.home .box.gbox b{text-shadow:none!important}
+.home .box.gt::before{filter:grayscale(1) brightness(.55) contrast(1.2);mix-blend-mode:multiply;opacity:.28}.home .box.gt::after,.home .box.gt.dk::after{content:none;background:none}
+.home .box.gt.dk::before{filter:grayscale(1);opacity:.25}
+.vabox svg,.vbig svg{fill:rgba(31,107,63,.14)!important;stroke:#1f6b3f!important}
+.home .box.t3,.home .box.gt{background-color:#e8f3e5!important}
+.home .box.tlb,.home .box.gbox,.home .box.t3,.home .box.gt,.home .box.gt.dk,.home .box.vbig{background-image:none!important;background-color:#e8f3e5!important}
+.home .box.gt::before,.home .box.gt.dk::before{filter:grayscale(1) invert(1) contrast(1.1);mix-blend-mode:multiply;opacity:.3}
 </style>
 </head>
 <body>
