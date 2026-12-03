@@ -11,8 +11,8 @@
 #mapw{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
 #map{flex:1;min-height:0;width:100%}
 svg text{font-family:Inter,system-ui,sans-serif}
-.va{fill:#1f3f7a;stroke:#9fc0f0;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.co path{fill:#1f3f7a;stroke:#4a6fae;stroke-width:.7;vector-effect:non-scaling-stroke}.co path:hover{fill:#294e94}.cn text{fill:#cfeedd;opacity:.8;text-anchor:middle;pointer-events:none;display:none}
-.rd path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}.rd .I{stroke:#5fe06a;stroke-width:3}.rd .U{stroke:#b9f2b0;stroke-width:1.8}.rd .S{stroke:#3fae5f;stroke-width:1.5}.rd path:hover{stroke:#fff}
+.va{fill:#0e4a2b;stroke:#62d860;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}.co path{fill:#0e4a2b;stroke:#2f9a52;stroke-width:.7;vector-effect:non-scaling-stroke}.co path:hover{fill:#14603a}.cn text{fill:#cfeedd;opacity:.8;text-anchor:middle;pointer-events:none;display:none}
+.rd path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}.rd .I{stroke:#e86bd8;stroke-width:3}.rd .U{stroke:#6fc3ff;stroke-width:1.8}.rd .S{stroke:#ffd166;stroke-width:1.5}.rd path:hover{stroke:#fff}
 #map{cursor:grab;touch-action:none}#map.dr{cursor:grabbing}#zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}#zb button{width:36px;height:36px;border-radius:10px;border:1px solid #62d86088;background:#02150bcc;color:#e9fff0;font:700 1.2rem Inter,sans-serif;cursor:pointer}#zb button:hover{border-color:#62d860}
 .pin{cursor:pointer}.pin circle.h{fill:transparent}.pin.sel circle.c{stroke:#fff;stroke-width:4}
 .city circle{fill:#62d860;opacity:.5}.city text{fill:#e9fff0;opacity:.55}
@@ -51,8 +51,8 @@ body{display:flex;flex-direction:column;align-items:center;gap:16px;padding-bott
 <script>
 const K=0.788011,S=145.8642,LON0=-83.8,LAT1=39.5;
 const P=(la,lo)=>[(lo-LON0)*K*S,(LAT1-la)*S];
-const COL={Path:'#d9a441',Road:'#8fdc9f',Law:'#6fc3ff',Bridge:'#ff8f6b',Interstate:'#5fe06a'};
-const RC={'Interstate':'#5fe06a','US route':'#b9f2b0','State route':'#3fae5f'};
+const COL={Path:'#d9a441',Road:'#62d860',Law:'#6fc3ff',Bridge:'#ff8f6b',Interstate:'#e86bd8'};
+const RC={'Interstate':'#e86bd8','US route':'#6fc3ff','State route':'#ffd166'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CITIES=[['Richmond',37.5407,-77.436],['Norfolk',36.8508,-76.2859],['Roanoke',37.271,-79.9414],['Alexandria',38.8048,-77.0469],['Winchester',39.1857,-78.1633],['Charlottesville',38.0293,-78.4767],['Williamsburg',37.2707,-76.7075],['Bristol',36.5951,-82.1887]];
 const cg=document.getElementById('cities');
