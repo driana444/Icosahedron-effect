@@ -447,6 +447,7 @@ html.dark .find input,html.dark .cform textarea{background:#2f4639;color:#dfeae2
 html.dark .empty,html.dark .gal figure,html.dark .cmts,html.dark .cmts li,html.dark .slot{background:#26382f!important}
 html.dark a{color:#9bb8a6}
 html.dark footer,html.dark #foot{color:#8fa597}
+.cover.nolink{cursor:default;pointer-events:none}.cover.nolink:hover{transform:none;box-shadow:none;outline:0}
 </style>
 </head>
 <body>
@@ -807,7 +808,7 @@ function drawingSection(p){
   const s=SECTIONS[p];
   if(!s.items.length){main.innerHTML=`<h2 class="c">${s.title}</h2><div class="empty">Nothing here yet.</div>`;return}
   if(setIdx==null){
-    main.innerHTML=`<h2 class="c">${s.title}</h2><div class="covers multi">`+s.items.map((it,i)=>`<button class="cover mcover dcover" data-set="${i}" aria-label="Open ${it.title}"><img src="${it.cover}" alt="${it.title}" draggable="false"><span class="cap"><b>${it.title}${it.date?` <em class="dt">${it.date}</em>`:""}</b><small>tap to open</small></span></button>`).join("")+"</div>";
+    main.innerHTML=`<h2 class="c">${s.title}</h2><div class="covers multi">`+s.items.map((it,i)=>`<div class="cover mcover dcover nolink"><img src="${it.cover}" alt="${it.title}" draggable="false"><span class="cap"><b>${it.title}${it.date?` <em class="dt">${it.date}</em>`:""}</b></span></div>`).join("")+"</div>";
     return;
   }
   const it=s.items[setIdx],i=setIdx;
